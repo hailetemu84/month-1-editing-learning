@@ -98,4 +98,27 @@ progress{width:100%;height:12px;accent-color:var(--accent)}.footer{color:var(--m
 <button class="secondary" onclick="addLog()">+ Add session</button>
 </div>
 <div class="card"><h2>Continuity prompt for a new chat</h2><p contenteditable="true" class="editable">Please read this updated Learning Master HTML and continue coaching me from the exact current checkpoint. Do not restart or repeat completed work. Give me one practical task at a time, wait for my attempt, troubleshoot with me, and help update my progress record.<br>so what we do next is anlaysis the uploded html file tell me what did go well then after that&nbsp;<br>this is what we do next so anlyaisi it and tell me how to achive it&nbsp;<br><br><h3><strong>Step 3. Rebuild transitions and effects (2 hours)</strong></h3><p>Repeat the same learning process for transitions and effects.</p><p>For example:</p><ul><li><p>Push transition</p></li><li><p>Smooth zoom</p></li><li><p>Fade or reveal</p></li><li><p>Motion blur</p></li><li><p>Graphic entrance</p></li><li><p>Text reveal</p></li></ul></p></div>
-<p class="footer">Your progress file 
+<p class="footer">Your progress file is yours. Download updated HTML regularly as a backup.</p>
+</main>
+<script>
+const skillNames=['Animate text','Create a smooth card entrance','Create a push transition','Animate a line along a path','Track graphics to footage','Create a masking reveal','Build layered motion graphics','Recreate a reference animation independently'];
+const skillRoot=document.getElementById('skills');
+skillNames.forEach((name,i)=>{let d=document.createElement('div');d.className='skill';d.innerHTML=`<label contenteditable="true" class="editable">${name}</label><select class="status"><option>Not started</option><option>Tutorial-assisted</option><option>Mostly independent</option><option>Independent</option></select><textarea placeholder="Evidence / notes"></textarea>`;skillRoot.appendChild(d)});
+function updateProgress(){let boxes=[...document.querySelectorAll('.tasks input[type=checkbox]')];let done=boxes.filter(b=>b.checked).length;document.getElementById('count').textContent=done+' / '+boxes.length+' weekly tasks';let p=document.getElementById('progress');p.max=boxes.length||1;p.value=done;boxes.forEach(b=>b.closest('.task').classList.toggle('done',b.checked))}
+document.addEventListener('change',updateProgress);updateProgress();
+function serialize(){
+  const clone=document.documentElement.cloneNode(true);
+  const liveInputs=[...document.querySelectorAll('input')], cloneInputs=[...clone.querySelectorAll('input')];
+  liveInputs.forEach((el,i)=>{const t=cloneInputs[i];if(!t)return;if(el.type==='checkbox'){if(el.checked)t.setAttribute('checked','');else t.removeAttribute('checked');}else t.setAttribute('value',el.value);});
+  const liveAreas=[...document.querySelectorAll('textarea')], cloneAreas=[...clone.querySelectorAll('textarea')];
+  liveAreas.forEach((el,i)=>{if(cloneAreas[i])cloneAreas[i].textContent=el.value;});
+  const liveSelects=[...document.querySelectorAll('select')], cloneSelects=[...clone.querySelectorAll('select')];
+  liveSelects.forEach((sel,i)=>{if(!cloneSelects[i])return;[...cloneSelects[i].options].forEach((opt,j)=>{if(sel.options[j]?.selected)opt.setAttribute('selected','');else opt.removeAttribute('selected');});});
+  return '<!doctype html>\\n'+clone.outerHTML;
+}
+function saveLocal(){localStorage.setItem('editingMasterHTML',serialize());alert('Saved a browser copy on this device. For a portable backup, use Download updated HTML.')}
+function exportHTML(){const blob=new Blob([serialize()],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function clearLocal(){if(confirm('Clear the browser-saved copy? This does not erase downloaded files.'))localStorage.removeItem('editingMasterHTML')}
+function addLog(){let d=document.createElement('div');d.className='logentry';d.innerHTML='<hr><h3 contenteditable="true" class="editable">New session · Date:</h3><label>What I practiced</label><textarea></textarea><label>What I achieved independently</label><textarea></textarea><label>What needed help / mistakes</label><textarea></textarea><label>Next session task</label><textarea></textarea>';document.getElementById('logs').appendChild(d)}
+</script>
+</body></html>
