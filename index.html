@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Month 1 Editing Learning Master</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#202438;--muted:#697087;--accent:#6750a4;--line:#e3e5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(135deg,#302653,#7258b5);color:#fff;padding:32px 20px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}
+h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#e8e2ff}
+main{padding:22px 0 50px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#e9e5f5;color:#392d63}button.danger{background:#f5e5e5;color:#8c3030}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 3px 12px #24233a08}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 8px}
+.note{color:var(--muted);font-size:14px}.editable{outline:2px dashed transparent;border-radius:5px;padding:2px}
+.editable:focus{outline-color:#b9a9e7;background:#fbf9ff}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f0f5}
+.task:last-child{border:0}.task input{margin-top:6px;accent-color:var(--accent);transform:scale(1.15)}
+.task span{flex:1}.task.done span{text-decoration:line-through;color:#888}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.skill{border:1px solid var(--line);border-radius:10px;padding:12px}.skill label{display:block;font-weight:650;margin-bottom:8px}
+.status{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:white}
+progress{width:100%;height:12px;accent-color:var(--accent)}.footer{color:var(--muted);font-size:13px;text-align:center;margin-top:25px}
+@media print{body{background:white}.toolbar{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 contenteditable="true" class="editable">Month 1 · Video Editing Learning Master</h1>
+<p contenteditable="true" class="editable">Editable progress tracker • Premiere Pro + After Effects</p>
+</div></header>
+<main class="wrap">
+<div class="toolbar">
+<button onclick="saveLocal()">Save changes in this browser</button>
+<button class="secondary" onclick="exportHTML()">Download updated HTML</button>
+<button class="secondary" onclick="window.print()">Print / Save as PDF</button>
+<button class="danger" onclick="clearLocal()">Clear browser-saved copy</button>
+</div>
+<div class="card">
+<h2>How to use</h2>
+<p contenteditable="true" class="editable">Click text to edit, tick tasks, and write notes. Use “Save changes in this browser” to keep a local browser copy on this device. To carry your progress to another chat or computer, download the updated HTML and upload it there. Keep a backup copy.</p>
+<p class="note">Task ticks and editable text are saved locally only when you press Save. Download the updated HTML as your portable master file.</p>
+<label>Progress <span id="count">0 / 0</span></label><progress id="progress" value="0" max="1"></progress>
+</div>
+<div class="card">
+<h2 contenteditable="true" class="editable">My goal & current profile</h2>
+<ul>
+<li contenteditable="true" class="editable">Goal: turn creative direction/storyboards into independent technical implementation.</li>
+<li contenteditable="true" class="editable">Strength: reference analysis, choosing visuals, planning placement and timing.</li>
+<li contenteditable="true" class="editable">Main growth area: executing animations, effects, and editing techniques independently.</li>
+<li contenteditable="true" class="editable">Method: tutorial → recreate → close tutorial → repeat independently → apply in a new challenge.</li>
+<li contenteditable="true" class="editable">Long-term direction: social/talking-head editing, freelance work, possibly personal brand or agency.</li>
+</ul>
+<h3>Coaching preferences</h3>
+<p contenteditable="true" class="editable">Give one practical task at a time. Wait for my attempt. Troubleshoot the exact issue. Teach the underlying technique, not only presets. Track assisted versus independent ability. End sessions with a next concrete task.</p>
+</div>
+<div class="card"><h2>Week 1 · Premiere Pro fundamentals</h2><div class="tasks">
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Understand interface and workspaces</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Projects, sequence settings, importing and organizing footage</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Timeline editing, cuts, trims and transitions</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Text workflow and Effect Controls</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Keyframes: position, scale, rotation and opacity</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Challenge: 20-second talking-head edit with text, transitions and SFX</span></div>
+</div><h3>Notes / evidence</h3><textarea placeholder="What did I complete? What was difficult?"></textarea></div>
+<div class="card"><h2>Week 2 · Premiere implementation</h2><div class="tasks">
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Speed, timing and audio/SFX editing</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Masking and tracking basics</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Adjustment layers, effects and blending</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Precise keyframe control</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Challenge: closely recreate a 15-second reference reel</span></div>
+</div><h3>Notes / evidence</h3><textarea placeholder="What did I complete? What was difficult?"></textarea></div>
+<div class="card"><h2>Week 3 · After Effects fundamentals</h2><div class="tasks">
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Compositions, layers and transform properties</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Keyframes, interpolation and Graph Editor</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Shape layers</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Parenting and null objects</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Challenge: create five text/shape animations from scratch</span></div>
+</div><h3>Notes / evidence</h3><textarea placeholder="What did I complete? What was difficult?"></textarea></div>
+<div class="card"><h2>Week 4 · Implementation independence</h2><div class="tasks">
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Masks, track mattes and precompositions</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Text animators, motion blur and basic effects</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Premiere ↔ After Effects workflow</span></div>
+<div class="task"><input type="checkbox"><span contenteditable="true" class="editable">Challenge: 10-second commercial animation from Figma storyboard without step-by-step tutorial</span></div>
+</div><h3>Notes / evidence</h3><textarea placeholder="What did I complete? What was difficult?"></textarea></div>
+<div class="card"><h2>Independent skill tracker</h2><p class="note">Set status honestly: Not started, Tutorial-assisted, or Independent.</p><div class="grid" id="skills">
+</div></div>
+<div class="card"><h2>Current checkpoint</h2>
+<label>Current phase</label><input type="text" value="Warm-up before Week 1" data-field>
+<label>Completed</label><textarea data-field>Rebuilt text animations from the previous Amharic video using tutorial → recreate → repeat.</textarea>
+<label>Next task</label><textarea data-field>Rebuild transitions and effects from the Amharic video.</textarea>
+<label>Current software</label><textarea data-field>Premiere Pro recently downloaded; prior DaVinci Resolve project experience.</textarea>
+<label>Other notes</label><textarea data-field placeholder="Add current questions, blockers, etc."></textarea>
+</div>
+<div class="card"><h2>Session log</h2><p class="note">Add a new entry after a coaching session. Keep your latest checkpoint up to date.</p>
+<div id="logs"><div class="logentry"><h3 contenteditable="true" class="editable">Session 1 · Date:</h3><label>What I practiced</label><textarea></textarea><label>What I achieved independently</label><textarea></textarea><label>What needed help / mistakes</label><textarea></textarea><label>Next session task</label><textarea></textarea></div></div>
+<button class="secondary" onclick="addLog()">+ Add session</button>
+</div>
+<div class="card"><h2>Continuity prompt for a new chat</h2><p contenteditable="true" class="editable">Please read this updated Learning Master HTML and continue coaching me from the exact current checkpoint. Do not restart or repeat completed work. Give me one practical task at a time, wait for my attempt, troubleshoot with me, and help update my progress record.</p></div>
+<p class="footer">Your progress file is yours. Download updated HTML regularly as a backup.</p>
+</main>
+<script>
+const skillNames=['Animate text','Create a smooth card entrance','Create a push transition','Animate a line along a path','Track graphics to footage','Create a masking reveal','Build layered motion graphics','Recreate a reference animation independently'];
+const skillRoot=document.getElementById('skills');
+skillNames.forEach((name,i)=>{let d=document.createElement('div');d.className='skill';d.innerHTML=`<label contenteditable="true" class="editable">${name}</label><select class="status"><option>Not started</option><option>Tutorial-assisted</option><option>Mostly independent</option><option>Independent</option></select><textarea placeholder="Evidence / notes"></textarea>`;skillRoot.appendChild(d)});
+function updateProgress(){let boxes=[...document.querySelectorAll('.tasks input[type=checkbox]')];let done=boxes.filter(b=>b.checked).length;document.getElementById('count').textContent=done+' / '+boxes.length+' weekly tasks';let p=document.getElementById('progress');p.max=boxes.length||1;p.value=done;boxes.forEach(b=>b.closest('.task').classList.toggle('done',b.checked))}
+document.addEventListener('change',updateProgress);updateProgress();
+function serialize(){
+  const clone=document.documentElement.cloneNode(true);
+  const liveInputs=[...document.querySelectorAll('input')], cloneInputs=[...clone.querySelectorAll('input')];
+  liveInputs.forEach((el,i)=>{const t=cloneInputs[i];if(!t)return;if(el.type==='checkbox'){if(el.checked)t.setAttribute('checked','');else t.removeAttribute('checked');}else t.setAttribute('value',el.value);});
+  const liveAreas=[...document.querySelectorAll('textarea')], cloneAreas=[...clone.querySelectorAll('textarea')];
+  liveAreas.forEach((el,i)=>{if(cloneAreas[i])cloneAreas[i].textContent=el.value;});
+  const liveSelects=[...document.querySelectorAll('select')], cloneSelects=[...clone.querySelectorAll('select')];
+  liveSelects.forEach((sel,i)=>{if(!cloneSelects[i])return;[...cloneSelects[i].options].forEach((opt,j)=>{if(sel.options[j]?.selected)opt.setAttribute('selected','');else opt.removeAttribute('selected');});});
+  return '<!doctype html>\\n'+clone.outerHTML;
+}
+function saveLocal(){localStorage.setItem('editingMasterHTML',serialize());alert('Saved a browser copy on this device. For a portable backup, use Download updated HTML.')}
+function exportHTML(){const blob=new Blob([serialize()],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function clearLocal(){if(confirm('Clear the browser-saved copy? This does not erase downloaded files.'))localStorage.removeItem('editingMasterHTML')}
+function addLog(){let d=document.createElement('div');d.className='logentry';d.innerHTML='<hr><h3 contenteditable="true" class="editable">New session · Date:</h3><label>What I practiced</label><textarea></textarea><label>What I achieved independently</label><textarea></textarea><label>What needed help / mistakes</label><textarea></textarea><label>Next session task</label><textarea></textarea>';document.getElementById('logs').appendChild(d)}
+</script>
+</body></html>
